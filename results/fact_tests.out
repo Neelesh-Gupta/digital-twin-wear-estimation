@@ -1,0 +1,25 @@
+torch 2.13.0+cpu | numpy 2.3.3 | scipy 1.16.2 | seed 0
+1. wave fades over one step: wave 1 loses 0.04815019263072651  wave 8 loses 0.9575009437146375
+2. ripple (25) left after one exact step at alpha 0.02 / 0.15: 0.0020943694473832914 8.089090667947587e-21
+3. steady peak ratio, alpha 0.04 vs 0.10: 2.4999999999999587 peaks 0.5518745300479042 1.3796863251197378
+   uniform heating: solver peak 1.249969060171777 formula q L^2/(8 alpha) 1.25
+4. heater square (post) : mean |error| 0.0073, mean bias while wearing +0.0087, outside range 64%, final 0.041
+4. heater constant 1    : mean |error| 0.0056, mean bias while wearing +0.0069, outside range 52%, final 0.040
+4. heater constant 0.75 : mean |error| 0.0074, mean bias while wearing +0.0088, outside range 63%, final 0.041
+4. heater off           : mean |error| 0.0412, mean bias while wearing +0.0327, outside range 87%, final 0.104
+5. allowed wear change per step 0.01: mean |error| 0.0073, bias +0.0087, outside range 64%
+5. allowed wear change per step 0.02: mean |error| 0.0038, bias +0.0046, outside range 3%
+5. allowed wear change per step 0.04: mean |error| 0.0030, bias +0.0023, outside range 0%
+6. target 0.9: highest peak 0.947, time over limit 0.0%
+6. target 0.95: highest peak 0.997, time over limit 0.0%
+6. target 0.97: highest peak 1.018, time over limit 15.5%
+6. target 0.99: highest peak 1.032, time over limit 67.2%
+7. share of the ripple the FNO passes on: mean 0.907037848100117 min 0.8560098617257047 max 0.9661375191310778
+   end values next to the cold ends (|u| at first point) FNO 0.02147708 truth 0.021435715
+8. exact no correction: highest per run [2.137 2.137 2.137], steps over limit [202 202 202], still rising at the end [ True  True  True]
+8. exact temperature only: highest per run [1.171 1.181 1.174], steps over limit [177 169 170], still rising at the end [ True False  True]
+8. exact temperature + wear: highest per run [0.938 0.947 0.937], steps over limit [0 0 0], still rising at the end [False False False]
+8. FNO no correction: highest per run [2.163 2.163 2.163], steps over limit [204 204 204], still rising at the end [ True  True  True]
+8. FNO temperature only: highest per run [1.176 1.188 1.179], steps over limit [179 172 175], still rising at the end [ True False  True]
+8. FNO temperature + wear: highest per run [0.938 0.947 0.935], steps over limit [0 0 0], still rising at the end [False False False]
+9. healthy-only FNO, temperature + wear: highest [0.949 0.955 0.944] over 0.0

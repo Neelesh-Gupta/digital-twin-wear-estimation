@@ -1,0 +1,61 @@
+== cell 1
+torch 2.13.0+cpu | numpy 2.3.3 | scipy 1.16.2 | seed 0
+
+== cell 2
+50 rods, one step of 0.05, alpha = 0.1, heater strength 1
+ 64 points | basic:   53 steps,    2.8 ms, error 0.10% | fast: 10 steps,  1.0 ms, error 0.96%
+128 points | basic:  209 steps,   30.4 ms, error 0.02% | fast: 10 steps,  2.0 ms, error 0.74%
+256 points | basic:  826 steps,  205.3 ms, error 0.01% | fast: 10 steps,  3.6 ms, error 1.10%
+512 points | basic: 3290 steps, 1338.6 ms, error 0.00% | fast: 10 steps, 10.1 ms, error 0.75%
+
+== cell 3
+step    0 | physics loss 0.00484 | start loss 0.68941
+step  500 | physics loss 0.00222 | start loss 0.00003
+step 1000 | physics loss 0.00047 | start loss 0.00001
+step 1500 | physics loss 0.00032 | start loss 0.00000
+step 2000 | physics loss 0.00017 | start loss 0.00000
+error on the same starting temperature: 0.2%
+error on the new starting temperature: 99.7%
+
+== cell 4
+ 64 points (trained on this grid) | smooth rods: 0.33% error | rippled rods: 34.3% error
+128 points (never saw this grid) | smooth rods: 0.33% error | rippled rods: 34.3% error
+256 points (never saw this grid) | smooth rods: 0.33% error | rippled rods: 34.3% error
+
+== cell 5
+healthy rods | healthy rods only | typical error: step 1 0.2%, step 300 0.6% | off by over half: 0%
+healthy rods | plain             | typical error: step 1 0.4%, step 300 1.5% | off by over half: 1%
+healthy rods | careful           | typical error: step 1 0.6%, step 300 1.0% | off by over half: 0%
+worn rods    | healthy rods only | typical error: step 1 3.6%, step 300 17.5% | off by over half: 6%
+worn rods    | plain             | typical error: step 1 0.4%, step 300 4.9% | off by over half: 1%
+worn rods    | careful           | typical error: step 1 0.5%, step 300 0.4% | off by over half: 0%
+
+== cell 6
+20 plates of 64x64 | FNO training took 65 s
+basic          | error  0.01% |  2858.7 ms
+fast, 2 steps  | error  3.58% |    22.9 ms
+fast, 4 steps  | error  1.89% |    43.0 ms
+fast, 8 steps  | error  0.97% |    86.2 ms
+fast, 16 steps | error  0.50% |   169.3 ms
+fast, 32 steps | error  0.25% |   346.6 ms
+FNO, 4 threads | error  3.23% |    57.4 ms
+FNO, 1 thread  | error  3.23% |    87.0 ms
+fast solver at the FNO's error, read between its points: 25.4 ms
+
+== cell 7
+at step 100, middle temperature and log alpha move together with correlation -0.31
+step   0 | true alpha 0.100 | twin's estimate 0.100 (range 0.092 to 0.110)
+step  50 | true alpha 0.083 | twin's estimate 0.088 (range 0.080 to 0.096)
+step 100 | true alpha 0.067 | twin's estimate 0.076 (range 0.070 to 0.082)
+step 150 | true alpha 0.050 | twin's estimate 0.059 (range 0.053 to 0.064)
+step 200 | true alpha 0.040 | twin's estimate 0.045 (range 0.041 to 0.050)
+step 249 | true alpha 0.040 | twin's estimate 0.038 (range 0.035 to 0.042)
+
+== cell 8
+exact model | no correction      | highest peak 2.14 | time over the limit  81% | final alpha 0.100 (true 0.040)
+exact model | temperature only   | highest peak 1.18 | time over the limit  69% | final alpha 0.100 (true 0.040)
+exact model | temperature + wear | highest peak 0.94 | time over the limit   0% | final alpha 0.040 (true 0.040)
+FNO         | no correction      | highest peak 2.16 | time over the limit  82% | final alpha 0.100 (true 0.040)
+FNO         | temperature only   | highest peak 1.18 | time over the limit  70% | final alpha 0.100 (true 0.040)
+FNO         | temperature + wear | highest peak 0.94 | time over the limit   0% | final alpha 0.040 (true 0.040)
+
