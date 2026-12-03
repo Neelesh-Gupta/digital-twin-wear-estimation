@@ -6,7 +6,7 @@ matplotlib.use("Agg")
 import numpy as np
 import torch
 
-src = (Path(__file__).parent.parent / "cells.py").read_text(encoding="utf-8")
+src = (Path(__file__).parent.parent / "digital_twin_wear_estimation.py").read_text(encoding="utf-8")
 cells = re.split(r"(?m)^# %%.*\n", src)[1:]
 g: dict = {}
 exec(re.sub(r"(?m)^%pip.*", "", cells[0]), g)

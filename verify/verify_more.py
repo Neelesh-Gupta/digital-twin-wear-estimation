@@ -4,7 +4,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import numpy as np, torch
-cells = re.split(r"(?m)^# %%.*\n", (Path(__file__).parent.parent / "cells.py").read_text(encoding="utf-8"))[1:]
+cells = re.split(r"(?m)^# %%.*\n", (Path(__file__).parent.parent / "digital_twin_wear_estimation.py").read_text(encoding="utf-8"))[1:]
 g = {}
 exec(re.sub(r"(?m)^%pip.*", "", cells[0]), g); exec(cells[1].split("\nrng = np.random")[0], g)
 exec(cells[6].split("\nrng = np.random")[0], g); exec(cells[7].split("fig, axes")[0], g)

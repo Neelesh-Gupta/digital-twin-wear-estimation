@@ -1,4 +1,4 @@
-"""Rerun parts of cells.py and save the numbers the animations need to data.npz."""
+"""Rerun parts of digital_twin_wear_estimation.py and save the numbers the animations need to data.npz."""
 import re
 from pathlib import Path
 import matplotlib
@@ -7,7 +7,7 @@ import numpy as np
 import torch
 
 HERE = Path(__file__).parent
-src = (HERE.parent / "cells.py").read_text(encoding="utf-8")
+src = (HERE.parent / "digital_twin_wear_estimation.py").read_text(encoding="utf-8")
 cells = re.split(r"(?m)^# %%.*\n", src)[1:]
 g: dict = {}
 exec(re.sub(r"(?m)^%pip.*", "", cells[0]), g)

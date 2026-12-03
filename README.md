@@ -50,7 +50,7 @@ Times depend on the machine. The fast solver's time is read between its measured
 | Path | What it holds |
 |---|---|
 | `notebook.ipynb` | All 8 experiments, already run, with outputs |
-| `cells.py` | The same code as plain text |
+| `digital_twin_wear_estimation.py` | The same code as plain text |
 | `verify/` | Extra checks: independent physics, more seeds, solver tuning |
 | `animations/` | Manim scenes, the script that makes their data, and the twin diagram |
 | `results/` | Plots, GIFs and printed outputs |
